@@ -9,7 +9,7 @@
 		<title>Mapping The Gulag Archipelago - Map</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="sheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="icon" type="image/png" href="images/gulag_logo.png" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -275,15 +275,15 @@
 				};
 
 				// 1. Load base layers (countries, lakes, rivers, railroads)
-				Object.entries(layers).forEach(([name, ]) => {
-					fetch(`${name}.geojson`)
-						.then(res => res.json())
-						.then(data => L.geoJSON(data, { :  }).addTo(map));
+				Object.entries(layerStyles).forEach(([name, style]) => {
+				    fetch(`${name}.geojson`)
+				        .then(res => res.json())
+				        .then(data => L.geoJSON(data, { style: style }).addTo(map));
 				});
 
 				// 2. Create a dedicated pane for camp markers so they always render on top
 				map.createPane('campPane');
-				map.getPane('campPane')..zIndex = 650;
+				map.getPane('campPane').style.zIndex = 650;
 
 				// Helper: turn bare URLs in a string into clickable links
 				function linkify(text) {
